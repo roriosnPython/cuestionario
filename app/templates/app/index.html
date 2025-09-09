@@ -1,0 +1,183 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cuestionario Web</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+  <!-- Fondo y overlay -->
+  <div class="background"></div>
+  <div class="overlay"></div>
+
+  <!-- Barra de progreso -->
+  <div class="progress fixed-top">
+    <div id="barra-progreso" class="progress-bar bg-warning" role="progressbar" style="width: 0%"></div>
+  </div>
+
+
+  <div class="content">
+
+
+    <div class="container text-center text-white mt-5">
+
+
+      <h1>Elite Fitness 180</h1>
+      <h3>Cuestionario de Ingreso</h3>
+
+
+
+      <form id="form-cuestionario" class="text-start mx-auto" style="max-width:400px" method="POST"
+        action="{% url 'cuestionario' %}">
+        {% csrf_token %}
+
+        <!-- Preguntas -->
+        <div class="pregunta active fade-in" data-step="1">
+          <h3>1. ¿Cuál es tu nombre?</h3>
+          <input name="nombre" type="text" class="form-control mt-3 input-transparente" placeholder="Escribe tu nombre">
+        </div>
+
+        <div class="pregunta" data-step="2">
+          <h3>2. ¿Cuál es tu apellido?</h3>
+          <input name="apellido" type="text" class="form-control mt-3 input-transparente"
+            placeholder="Escribe tu apellido">
+        </div>
+
+        <div class="pregunta" data-step="3">
+          <h3>3. ¿Cuál es tu edad?</h3>
+          <input name="edad" type="text" class="form-control mt-3 input-transparente" >
+        </div>
+
+        <div class="pregunta" data-step="4">
+          <h3>4. ¿Cuál es tu número de contacto?</h3>
+          <input name="contacto" type="tel" class="form-control mt-3 input-transparente" placeholder="+56 9 1234 5678">
+        </div>
+
+        <div class="pregunta" data-step="5">
+          <h3>5. ¿Cuál es tu email de contacto?</h3>
+          <input name="email" type="email" class="form-control mt-3 input-transparente"
+            placeholder="correo@ejemplo.com">
+        </div>
+
+        <div class="pregunta" data-step="6">
+          <h3>6. ¿Cuál es tu nombre en Instagram?</h3>
+          <input name="instagram" type="text" class="form-control mt-3 input-transparente" placeholder="@tuusuario">
+        </div>
+
+        <div class="pregunta" data-step="7">
+          <h3>7. ¿En qué ciudad vives?</h3>
+          <input name="ciudad" type="text" class="form-control mt-3 input-transparente" placeholder="Escribe tu ciudad">
+        </div>
+
+        <div class="pregunta" data-step="8">
+          <h3>8. ¿Cuál es tu objetivo en los próximos 120 días?</h3>
+          <input name="objetivo" type="text" class="form-control mt-3 input-transparente"
+            placeholder="Escribe tu objetivo">
+        </div>
+
+        <div class="pregunta" data-step="9">
+          <h3>9. ¿Cuál es tu trabajo (título o rol)?</h3>
+          <input name="trabajo" type="text" class="form-control mt-3 input-transparente"
+            placeholder="Ej: Ingeniero, Estudiante…">
+        </div>
+
+        <div class="pregunta" data-step="10">
+          <h3>10. Si te garantizo tus resultados en 16 semanas, ¿cuánto estarias dispuesto a invertir? (USD)</h3>
+          <input name="inversion" id="inversion" type="range" class="form-range mt-3" min="50" max="800" step="50"
+            value="150">
+          <div class="d-flex justify-content-between text-white mt-2">
+            <span>50$</span>
+            <span>300$</span>
+            <span>500$</span>
+            <span>800$
+            </span>
+          </div>
+          <p class="text-center mt-2">Valor seleccionado: <strong id="inversion-valor">150</strong></p>
+        </div>
+
+        <!-- Controles -->
+        <div class="text-center mt-4">
+          <button id="btn-anterior" type="button" class="btn btn-light me-2" style="display:none">⬅ Retroceder</button>
+          <button id="btn-siguiente" type="button" class="btn btn-light">Siguiente ➡</button>
+          <button id="btn-enviar" type="submit" class="btn btn-light" style="display:none">Enviar ✅</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const preguntas = Array.from(document.querySelectorAll(".pregunta"));
+      const btnNext = document.getElementById("btn-siguiente");
+      const btnPrev = document.getElementById("btn-anterior");
+      const btnEnviar = document.getElementById("btn-enviar");
+      const barra = document.getElementById("barra-progreso");
+      const slider = document.getElementById("inversion");
+      const sliderValor = document.getElementById("inversion-valor");
+
+      let index = 0;
+      const total = preguntas.length;
+
+      // Actualiza barra y valores
+      function updateUI() {
+        barra.style.width = ((index + 1) / total) * 100 + "%";
+        btnPrev.style.display = index > 0 ? "inline-block" : "none";
+        btnNext.style.display = index < total - 1 ? "inline-block" : "none";
+        btnEnviar.style.display = index === total - 1 ? "inline-block" : "none";
+      }
+
+      // Slider update
+      if (slider && sliderValor) {
+        slider.addEventListener("input", () => {
+          sliderValor.textContent = slider.value;
+        });
+        sliderValor.textContent = slider.value;
+      }
+
+      // Avanzar
+      btnNext.addEventListener("click", () => {
+        const actual = preguntas[index];
+        const input = actual.querySelector("input");
+        if (input && input.type !== "range" && input.value.trim() === "") {
+          input.classList.add("input-error");
+          setTimeout(() => input.classList.remove("input-error"), 900);
+          return;
+        }
+        actual.classList.remove("fade-in");
+        actual.classList.add("fade-out");
+        actual.addEventListener("animationend", () => {
+          actual.classList.remove("active", "fade-out");
+          index++;
+          const siguiente = preguntas[index];
+          siguiente.classList.add("active", "fade-in");
+          updateUI();
+        }, { once: true });
+      });
+
+      // Retroceder
+      btnPrev.addEventListener("click", () => {
+        const actual = preguntas[index];
+        actual.classList.remove("fade-in");
+        actual.classList.add("fade-out");
+        actual.addEventListener("animationend", () => {
+          actual.classList.remove("active", "fade-out");
+          index--;
+          const anterior = preguntas[index];
+          anterior.classList.add("active", "fade-in");
+          updateUI();
+        }, { once: true });
+      });
+
+      updateUI();
+    });
+  </script>
+</body>
+
+</html>

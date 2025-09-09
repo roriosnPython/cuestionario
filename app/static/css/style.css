@@ -1,0 +1,121 @@
+/* --- Fondo --- */
+.background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('/static/img/fondo4.png') no-repeat center center/cover;
+  z-index: -2;
+  filter: brightness(0.6); /* 🔥 reduce brillo al 60% */
+}
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5); /* 🔥 menos opaco */
+  z-index: -1;
+}
+
+/* --- Contenedor --- */
+.content {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* --- Título fijo arriba --- */
+.titulo-principal {
+  position: absolute;
+  top: 20px;
+  text-align: center;
+}
+.titulo-principal h1 {
+  color: #fff;
+  font-size: 2rem;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+.titulo-principal h3 {
+  color: #ddd;
+  font-size: 1.2rem;
+  margin-top: 5px;
+}
+
+/* --- Preguntas --- */
+.pregunta {
+  display: none;
+  font-size: 1.4rem;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(6px);
+  margin-bottom: 15px;
+  width: 100%;
+  max-width: 450px;
+}
+.pregunta.active { display: block; }
+
+/* --- Inputs --- */
+.input-transparente {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 15px;
+  transition: .3s;
+  width: 100%;
+  margin-top: 10px;
+}
+.input-transparente::placeholder { color: rgba(255,255,255,.6); }
+.input-transparente:focus {
+  background: rgba(255,255,255,0.2);
+  border-color: #fff;
+  outline: none;
+  box-shadow: 0 0 8px rgba(255,255,255,.6);
+}
+
+/* --- Botones --- */
+.botones {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+#btn-siguiente, #btn-anterior {
+  background: #ffffff;
+  color: #000;
+  font-weight: bold;
+  border-radius: 30px;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+#btn-siguiente:hover, #btn-anterior:hover {
+  background: #ffcc00;
+  transform: scale(1.05);
+}
+
+/* --- Animaciones --- */
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+.fade-out { animation: fadeOut 0.5s ease forwards; }
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeOut {
+  from { opacity:1; transform:translateY(0); }
+  to   { opacity:0; transform:translateY(-20px); }
+}
+
+/* --- Mensaje final --- */
+#mensaje-final {
+  display: none;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+  margin-top: 30px;
+}
